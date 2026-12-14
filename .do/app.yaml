@@ -1,0 +1,17 @@
+# DigitalOcean App Platform - App Spec (simulation)
+# This file describes how App Platform would build and publish this project.
+# It was not deployed because DigitalOcean requires a verified payment method,
+# even for the free static site tier.
+
+name: digitalocean-hello-world   # App name in the DigitalOcean dashboard
+region: nyc                      # Region: New York (closest to Ecuador)
+
+static_sites:                    # Static site component = free tier ($0/month)
+  - name: hello-world
+    github:
+      repo: DavidJostin/digitalocean-hello-world  # Public GitHub repository
+      branch: main                                # Branch to deploy
+      deploy_on_push: true                        # Autodeploy on every commit
+    source_dir: /                # Folder where the code is
+    output_dir: /                # Folder with the final files (no build step)
+    index_document: index.html   # Home page
